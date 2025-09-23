@@ -26,6 +26,14 @@ app = FastAPI(
     title="Bookly",
     description="A REST API for a book review web service",
     version=version,
+    docs_url=f"/api/{version}/docs",
+    redoc_url=f"/api/{version}/redoc",
+    contact={
+        "name": "Popoola Marvellous Ibukunoluwa",
+        "url": "https://github.com/Marvy-ctrl",
+        "email": "popoolamarvellous51@gmail.com",
+    },
+    openapi_url=f"/api/{version}/openapi.json",
 )
 
 register_all_errors(app)

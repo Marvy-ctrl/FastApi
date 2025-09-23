@@ -29,20 +29,20 @@ def register_middleware(app: FastAPI):
         return response
 
     # Register a custom middleware for authentication
-    @app.middleware("http")
-    async def authorization(request: Request, call_next):
-        # Check if the request has an authorization header
-        if not "authorization" in request.headers:
-            return JSONResponse(
-                content={
-                    "message": "Not Authenticated",
-                    "resolution": "Please provide the right credentials to proceed",
-                },
-                status_code=status.HTTP_401_UNAUTHORIZED,
-            )
-        # If the header exists, continue processing the request
-        response = await call_next(request)
-        return response
+    # @app.middleware("http")
+    # async def authorization(request: Request, call_next):
+    #     # Check if the request has an authorization header
+    #     if not "authorization" in request.headers:
+    #         return JSONResponse(
+    #             content={
+    #                 "message": "Not Authenticated",
+    #                 "resolution": "Please provide the right credentials to proceed",
+    #             },
+    #             status_code=status.HTTP_401_UNAUTHORIZED,
+    #         )
+    #     # If the header exists, continue processing the request
+    #     response = await call_next(request)
+    #     return response
 
     # Enable CORS (Cross-Origin Resource Sharing) for your API
     # "*" means to allow from all domains

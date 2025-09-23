@@ -7,16 +7,17 @@ class Settings(BaseSettings):
     JWT_SECRET: str
     JWT_ALGORITHM: str
     REDIS_URL: str = "redis://localhost:6379/0"
-    MAIL_USERNAME = ("username",)
-    MAIL_PASSWORD = ("........",)
-    MAIL_FROM = ("ava@gmail.com",)
-    MAIL_PORT = (587,)
-    MAIL_SERVER = ("mail server",)
-    MAIL_FROM_NAME = ("Marvel",)
-    MAIL_STARTTLS = (True,)
-    MAIL_SSL_TLS = (False,)
-    USE_CREDENTIALS = (True,)
-    VALIDATE_CERTS = (True,)
+    MAIL_USERNAME: str
+    MAIL_PASSWORD: str
+    MAIL_FROM: str
+    MAIL_PORT: int
+    MAIL_SERVER: str
+    MAIL_FROM_NAME: str
+    MAIL_STARTTLS: bool = True
+    MAIL_SSL_TLS: bool = False
+    USE_CREDENTIALS: bool = True
+    VALIDATE_CERTS: bool = True
+    DOMAIN: str
 
     # tell Pydantic to load from .env and ignore extra vars
 
@@ -25,3 +26,7 @@ class Settings(BaseSettings):
 
 # Create a Config instance you can use anywhere in your app
 Config = Settings()
+
+broker_url = Config.REDIS_URL
+result_backend = Config.REDIS_URL
+broker_connection_retry_on_startup = True
