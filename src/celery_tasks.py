@@ -1,10 +1,23 @@
 from celery import Celery
 from src.mail import mail, create_message
 from asgiref.sync import async_to_sync
+from src.config import (
+    broker_url,
+    result_backend,
+    broker_use_ssl,
+    broker_connection_retry_on_startup,
+)
 
 
-c_app = Celery()
-c_app.config_from_object("src.config")
+c_app = Celery(
+    "worker",
+    broker=broker_url,
+    backend=result_backend,
+)
+# c_app.config_from_object("src.config")
+
+c_app.conf.broker_use_ssl = broker_use_ssl
+c_app.conf.broker_connection_retry_on_startup = broker_connection_retry_on_startup
 
 
 @c_app.task()
