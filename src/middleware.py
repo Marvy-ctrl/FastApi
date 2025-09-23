@@ -58,5 +58,6 @@ def register_middleware(app: FastAPI):
         allowed_hosts=[
             "localhost",
             "127.0.0.1",
+            "bookly-api-jibw.onrender.com/",
         ],
     )
