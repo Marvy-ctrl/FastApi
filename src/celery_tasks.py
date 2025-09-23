@@ -7,7 +7,13 @@ from src.config import (
     broker_use_ssl,
     broker_connection_retry_on_startup,
 )
+import os
+from dotenv import load_dotenv
 
+
+load_dotenv()
+
+REDIS_URL = os.getenv("REDIS_URL")
 
 c_app = Celery(
     "worker",
@@ -16,7 +22,10 @@ c_app = Celery(
 )
 # c_app.config_from_object("src.config")
 
+
 c_app.conf.broker_use_ssl = broker_use_ssl
+c_app.conf.redis_backend_use_ssl = broker_use_ssl
+
 c_app.conf.broker_connection_retry_on_startup = broker_connection_retry_on_startup
 
 
